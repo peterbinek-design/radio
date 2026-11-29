@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151617" id="tc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151617;--body:#353a40;--ink:#dfe0dc;--dim:#9a9d98;--dot:#00000080;--k1:#d4d5d1;--k2:#9b9d99;--win:#ece6d3;--win-ink:#26261f;--win-dim:#8b8672;--rule:#0000001a;--accent:#ff7f11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#e6e7e8;--body:#d4d6d8;--ink:#25272a;--dim:#6b6f74;--dot:#0000004d;--k1:#fafafa;--k2:#bfc2c6;--win:#f2f3f3;--win-ink:#1d1f21;--win-dim:#767a7e;--accent:#12d45a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:14px;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.dev{display:flex;flex-direction:column;max-height:100%;overflow-y:auto;scrollbar-width:none;width:100%;max-width:380px;background:var(--body);border-radius:12px;padding:16px;box-shadow:0 1px 0 #ffffff80 inset,0 18px 40px #0002,0 1px 3px #0003}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.grille{flex:none;width:140px;height:30px;background-image:radial-gradient(circle,var(--dot) 1.7px,transparent 2.1px);background-size:10px 10px}
+.status{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:lowercase}
+#led{width:8px;height:8px;border-radius:50%;background:#00000030}
+#led.on{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.win{background:var(--win);color:var(--win-ink);border-radius:4px;box-shadow:inset 0 1px 3px #0004,0 1px 0 #ffffff60;overflow:hidden}
+.now{padding:12px 16px 10px;height:88px;overflow:hidden}
+.st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--win-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show{font-size:22px;line-height:1.2;font-weight:600;margin:4px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:13px;color:var(--win-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.lh{display:flex;justify-content:space-between;align-items:center;min-height:34px;padding:0 16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--win-dim);border-top:1px solid var(--rule)}
+.lh button{all:unset;cursor:pointer;text-decoration:underline;color:var(--win-ink)}
+.addp{border-top:1px solid var(--rule);background:#0000000a;max-height:min(260px,38dvh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--win-dim) transparent}
+.addp form{display:flex;gap:10px;align-items:center;padding:10px 16px 2px}
+.addp input{flex:1;min-width:0;font:inherit;font-size:16px;background:transparent;color:var(--win-ink);border:0;border-bottom:1px solid var(--win-dim);padding:6px 0;outline:none;border-radius:0}
+.addp input::placeholder{color:var(--win-dim)}
+.addp form button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 2px}
+.msg{font-size:11px;color:var(--win-dim);padding:4px 16px 8px;min-height:22px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ul:empty{border-top:0}
+li{position:relative;display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+li:last-child{border-bottom:0}
+li button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;font:inherit;font-size:15px;cursor:pointer}
+li button.main{flex:1;min-width:0}
+li button.main span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li button small{font-size:11px;color:var(--win-dim);flex:none;letter-spacing:.06em}
+li button.rm{flex:none;width:44px;justify-content:center;padding:13px 0;color:var(--win-dim);font-size:15px}
+li.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+li.on .main span{font-weight:600}
+li.empty{display:block;text-align:center;padding:24px 16px;color:var(--win-dim);font-size:13px;border:0}
+li.empty p{margin:0 0 8px}
+li.empty button{display:inline-block;margin:4px 10px;padding:6px 0;border-bottom:1px solid var(--win-ink);color:var(--win-ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+li button:focus-visible,.lh button:focus-visible,.knob:focus-visible,.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.keys{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}
+.key{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.knob{all:unset;display:grid;place-items:center;color:#3a3d40;width:44px;height:44px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,var(--k1),var(--k2));box-shadow:0 1px 0 #fff9 inset,0 0 0 4px #0000001a,0 3px 5px #0000004d;transition:transform .08s,box-shadow .08s}
+.knob:active,#plus.x{transform:translateY(1px);box-shadow:0 1px 0 #fff6 inset,0 0 0 4px #0000001a,0 1px 2px #0000004d}
+
+.dial{--d:clamp(200px,43dvh,min(348px,calc(100vw - 60px)));position:relative;width:var(--d);height:var(--d);margin:calc(clamp(10px,2.2dvh,22px) + var(--d)*.08) auto calc(6px - var(--d)*.08);user-select:none;-webkit-user-select:none}
+.dial.off{opacity:.4;pointer-events:none}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.tk{stroke:var(--dim);stroke-width:1.5;stroke-linecap:round}
+.tk.a{stroke:var(--accent);stroke-width:2.5}
+.rot{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none;
+ background:radial-gradient(circle at 36% 30%,var(--k1),var(--k2));box-shadow:0 1px 0 #fff9 inset,0 0 0 6px #0000001a,0 10px 16px #00000050}
+.rot:active{cursor:grabbing}
+.rot:focus-visible{box-shadow:0 1px 0 #fff9 inset,0 0 0 6px #0000001a,0 0 0 9px var(--accent)}
+.rot::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#00000030 0 1.4deg,transparent 1.4deg 6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 79%);mask:radial-gradient(circle closest-side,transparent 78%,#000 79%)}
+.rot::after{content:"";position:absolute;top:6%;left:50%;width:4px;height:11%;margin-left:-2px;border-radius:2px;background:#26261f}
+.cap{position:absolute;inset:21.5%;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,#ffffffcc,var(--k1) 60%,var(--k2));box-shadow:0 0 0 1px #0000001f,0 3px 5px #0000004d,0 -1px 0 #fff8 inset;display:grid;place-items:center;transition:transform .08s}
+.cap::after{content:"";width:7px;height:7px;border-radius:50%;background:#00000026}
+.dial.on .cap::after{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.cap:active{transform:scale(.96)}
+
+.sw{display:flex;align-items:center;height:44px}
+.switch{all:unset;position:relative;box-sizing:border-box;width:104px;height:44px;padding:4px;border-radius:22px;cursor:pointer;background:linear-gradient(180deg,#00000066,#ffffff38);box-shadow:inset 0 2px 5px #00000066,0 1px 0 #ffffff59;-webkit-tap-highlight-color:transparent}
+.switch .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.switch>.ic{position:absolute;top:13px;color:var(--ink);opacity:.55}
+.switch>.moon{left:19px}
+.switch>.sun{right:19px}
+.thumb{position:relative;display:block;width:48px;height:36px;border-radius:18px;color:#3a3d40;background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:0 1px 0 #fff inset,0 0 0 1px #0000003d,0 4px 6px #0000005c;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.switch[aria-checked=true] .thumb{transform:translateX(48px)}
+.thumb .ic{position:absolute;left:15px;top:9px;transition:opacity .15s}
+.thumb .sun{opacity:0}
+.switch[aria-checked=true] .thumb .moon{opacity:0}
+.switch[aria-checked=true] .thumb .sun{opacity:1}
+
+.dev::-webkit-scrollbar,#list::-webkit-scrollbar{display:none}
+.dev>*{flex:none}
+.dev>.lw2{flex:1 1 auto;min-height:120px;display:flex;flex-direction:column;overflow:hidden}
+.lw2 .lh,.lw2 .addp{flex:none}
+.lwrap{position:relative;flex:1 1 auto;min-height:0}
+#list{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sbar{position:absolute;top:8px;bottom:8px;right:5px;width:2px;border-radius:1px;background:var(--rule);pointer-events:none}
+.sbar i{position:absolute;left:-1px;top:0;width:4px;border-radius:2px;background:var(--win-dim);transition:background .2s}
+.sbar.act i{background:var(--accent)}
+#plus svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;transition:transform .15s}
+#plus.x svg{transform:rotate(45deg)}
+#shareb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.grp{display:flex;gap:14px}
+#lh button{margin-left:12px}
+</style>
+</head>
+<body>
+<main class="dev">
+  <div class="top"><div class="grille" aria-hidden="true"></div><div class="status"><i id="led"></i><span id="state">Stopped</span></div></div>
+  <div class="win"><div class="now">
+    <div class="st" id="st">&nbsp;</div>
+    <div class="show" id="show">Pick a station</div>
+    <div class="sub" id="sub"></div>
+  </div></div>
+  <div class="dial" id="dial">
+    <svg id="ticks" viewBox="0 0 224 224" aria-hidden="true"></svg>
+    <div class="rot" id="rot" tabindex="0" role="slider" aria-label="Station"><div class="cap"></div></div>
+  </div>
+    <div class="keys">
+    <div class="grp"><div class="key"><button class="knob" id="plus" aria-label="Add station" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="key"><button class="knob" id="shareb" aria-label="Share setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></div></div>
+    <div class="key"><div class="sw"><button class="switch" id="themeb" role="switch" aria-checked="false" aria-label="Light theme"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="thumb"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span></button></div></div>
+  </div>
+  <div class="win lw2">
+    <div class="lh"><span id="lh">Stations</span></div>
+    <div class="addp" id="addp" hidden>
+      <form id="addf"><input id="q" type="text" placeholder="Station name" autocomplete="off" aria-label="Station name"><button type="submit">Find</button></form>
+      <div class="msg" id="msg"></div>
+      <ul id="res"></ul>
+    </div>
+    <div class="lwrap"><ul id="list"></ul><div class="sbar" id="sbar" hidden><i></i></div></div>
+  </div>
+</main>
+<script>
+// Every station uses the same fields: name, cc (country code), genre, url.
+const DEFAULTS=[
+ {id:'pbs',name:'PBS 106.7FM',city:'Melbourne',cc:'AU',genre:'Community',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAAC_SC'},
+ {id:'rrr',name:'Triple R 102.7',city:'Melbourne',cc:'AU',genre:'Community',url:'https://ondemand.rrr.org.au/stream/ws-hq.m3u'},
+ {id:'abc',name:'ABC Classic',cc:'AU',genre:'Classical',url:'https://live-radio01.mediahubaustralia.com/2FMW/mp3/',now:'https://program.abcradio.net.au/api/v1/programitems/search.json?service=classic&order=desc&limit=1&offset=0&types=P,M'},
+ {id:'nts1',name:'NTS 1',city:'London',cc:'GB',genre:'Live',url:'https://stream-relay-geo.ntslive.net/stream',nts:0},
+ {id:'nts2',name:'NTS 2',city:'London',cc:'GB',genre:'Live',url:'https://stream-relay-geo.ntslive.net/stream2',nts:1},
+ {id:'noods',name:'Noods Radio',city:'Bristol',cc:'GB',genre:'Live',url:'https://noodsradio.out.airtime.pro/noodsradio_a'}
+];
+const D=Object.fromEntries(DEFAULTS.map(d=>[d.id,d]));
+const $=id=>document.getElementById(id);
+const clean=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).trimEnd()+'\u2026':t};
+const norm=s=>({...s,name:clean(s.name,32),city:clean(s.city??(D[s.id]&&D[s.id].city),16),cc:String(s.cc||(s.loc&&s.loc.length===2?s.loc:'')).toUpperCase().slice(0,2),
+ genre:(g=>g?g[0].toUpperCase()+g.slice(1):'Live')(clean(String(s.genre||s.tag||'').split(',')[0],20))});
+const where=s=>[s.city,s.cc].filter(Boolean).join(' \u00b7 ');
+function load(){try{const v=JSON.parse(localStorage.getItem('radio-v2'));if(Array.isArray(v))return v}catch(e){}
+ let old=[];try{old=JSON.parse(localStorage.getItem('radio-custom'))||[]}catch(e){}
+ return DEFAULTS.concat(old)}
+let STATIONS=load().map(norm).filter(s=>s.name&&s.url);
+let asked=false;const persist=()=>{if(asked)return;asked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
+const save=()=>{persist();try{localStorage.setItem('radio-v2',JSON.stringify(STATIONS))}catch(e){}};
+const audio=new Audio();audio.preload='none';audio.volume=1;
+let cur=null,timer=null,ut=null,on=false,rt=null,drag=null;
+const list=$('list');
+const setState=t=>{$('state').textContent=t;$('led').classList.toggle('on',t==='Live')};
+function idle(){$('st').textContent='\u00a0';$('show').textContent='Pick a station';$('sub').textContent=''}
+function render(){list.innerHTML='';
+ if(!STATIONS.length){list.innerHTML='<li class="empty"><p>No stations yet</p><button id="e-add">Add a station</button><button id="e-reset">Restore defaults</button></li>';
+  $('e-add').onclick=()=>panel(true);$('e-reset').onclick=()=>{STATIONS=DEFAULTS.map(norm);save();render()};layoutDial();return}
+ STATIONS.forEach((s,i)=>{const li=document.createElement('li');
+  li.innerHTML='<button class="main"><span></span><small></small></button><button class="rm">\u00d7</button>';
+  li.querySelector('span').textContent=s.name;li.querySelector('small').textContent=where(s);
+  li.querySelector('.rm').setAttribute('aria-label','Remove '+s.name);
+  li.querySelector('.main').onclick=()=>{select(i);play()};
+  li.querySelector('.rm').onclick=()=>remove(i);
+  if(i===cur)li.classList.add('on');list.appendChild(li)});layoutDial()}
+function select(i){cur=i;[...list.children].forEach((l,j)=>l.classList.toggle('on',j===i));
+ const s=STATIONS[i];$('st').textContent=where(s)||'\u00a0';$('show').textContent=s.name;$('sub').textContent=s.genre;
+ const row=list.children[i];if(row){const t=row.offsetTop,b=t+row.offsetHeight;if(t<list.scrollTop)list.scrollTop=t;else if(b>list.scrollTop+list.clientHeight)list.scrollTop=b-list.clientHeight}
+ rot.setAttribute('aria-valuetext',s.name);ticks();if(!drag)setRot(angAt(i));
+ try{localStorage.setItem('radio-last',s.id)}catch(e){}}
+const lhReset=()=>{clearTimeout(ut);$('lh').textContent='Stations'};
+const note=(t,ms=3000)=>{clearTimeout(ut);$('lh').textContent=t;ut=setTimeout(lhReset,ms)};
+function remove(i){const s=STATIONS[i];
+ if(cur===i){stop();cur=null;idle()}else if(cur!==null&&cur>i)cur--;
+ STATIONS.splice(i,1);save();render();
+ clearTimeout(ut);$('lh').innerHTML='Removed \u00b7 <button id="undo">Undo</button>';
+ $('undo').onclick=()=>{STATIONS.splice(i,0,s);if(cur!==null&&cur>=i)cur++;save();render();lhReset()};
+ ut=setTimeout(lhReset,6000)}
+async function resolve(u){if(!/\.(m3u|pls)$/.test(u))return u;try{const t=await(await fetch(u)).text();const m=t.split(/\r?\n/).find(l=>/^https?:\/\//.test(l.trim()));return m?m.trim():u}catch(e){return u}}
+function setOn(v){on=v;$('dial').classList.toggle('on',v);}
+function play(){if(!STATIONS.length)return;if(cur===null)select(0);const s=STATIONS[cur];setOn(true);
+ setState('Tuning\u2026');
+ resolve(s.url).then(u=>{if(audio.src!==u)audio.src=u;return audio.play()}).catch(()=>{setState('Unavailable');$('sub').textContent='Couldn\u2019t load this stream.'});
+ poll();clearInterval(timer);timer=setInterval(poll,60000)}
+function stop(){setOn(false);audio.pause();audio.removeAttribute('src');audio.load();setState('Stopped');clearInterval(timer)}
+async function poll(){if(cur===null)return;const s=STATIONS[cur];
+ try{
+  if(s.nts!==undefined){const d=await(await fetch('https://www.nts.live/api/v2/live')).json();
+   const c=d.results[s.nts];if(c&&STATIONS[cur]===s){$('sub').textContent=clean(c.now.broadcast_title,60)||s.genre}}
+  else if(s.now){const d=await(await fetch(s.now)).json();const it=(d.items||[])[0];
+   if(it&&STATIONS[cur]===s){$('sub').textContent=clean(it.title,60)||s.genre}}
+ }catch(e){/* show data unavailable; genre stays */}}
+audio.addEventListener('playing',()=>setState('Live'));
+audio.addEventListener('waiting',()=>setState('Buffering\u2026'));
+audio.addEventListener('error',()=>{if(audio.src){setState('Unavailable');$('sub').textContent='Stream didn\u2019t respond.'}});
+
+// Add panel: opened by the add knob, searches the open Radio Browser directory.
+function panel(open){$('addp').hidden=!open;$('plus').classList.toggle('x',open);$('plus').setAttribute('aria-expanded',open);
+ if(open)$('q').focus();else{$('res').innerHTML='';$('msg').textContent='';$('q').value=''}}
+$('plus').onclick=()=>panel($('addp').hidden);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('addp').hidden)panel(false)});
+const API=['https://de1.api.radio-browser.info','https://fr1.api.radio-browser.info','https://at1.api.radio-browser.info','https://nl1.api.radio-browser.info'];
+async function find(q){const p='/json/stations/search?name='+encodeURIComponent(q)+'&hidebroken=true&order=clickcount&reverse=true&limit=40';
+ for(const h of API){try{const r=await fetch(h+p);if(r.ok)return await r.json()}catch(e){}}
+ throw new Error('unreachable')}
+function addStation(x){
+ if(STATIONS.some(s=>s.url===x.url_resolved)){$('msg').textContent='Already in your list.';return}
+ const tag=(x.tags||'').split(',').map(t=>t.trim()).find(t=>t&&t.length<=20);
+ STATIONS.push(norm({id:'c'+Date.now(),name:x.name,cc:x.countrycode,genre:tag,url:x.url_resolved}));
+ save();panel(false);render();select(STATIONS.length-1)}
+$('addf').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+ const res=$('res'),msg=$('msg');res.innerHTML='';msg.textContent='Searching\u2026';
+ try{const d=await find(q);const seen=new Set();
+  const rows=d.filter(x=>{const n=clean(x.name,40).toLowerCase(),k=n+'|'+(x.countrycode||'');
+   if(!n||!x.url_resolved||x.hls||(location.protocol==='https:'&&!x.url_resolved.startsWith('https:'))||seen.has(k)||seen.has(x.url_resolved))return false;
+   seen.add(k);seen.add(x.url_resolved);return true}).slice(0,8);
+  msg.textContent=rows.length?'Tap a station to add it':'No playable streams found. Try another name.';
+  rows.forEach(x=>{const li=document.createElement('li');li.innerHTML='<button class="main"><span></span><small></small></button>';
+   li.querySelector('span').textContent=clean(x.name,40);
+   li.querySelector('small').textContent=[(x.countrycode||'').toUpperCase(),(x.codec||'').toUpperCase(),x.bitrate?x.bitrate+'k':''].filter(Boolean).join(' \u00b7 ');
+   li.querySelector('button').onclick=()=>addStation(x);res.appendChild(li)})
+ }catch(err){msg.textContent='Search unavailable right now.'}};
+
+
+// Rotary dial: drag to turn, detents click, push the centre cap to play or stop.
+const dial=$('dial'),rot=$('rot'),ticksEl=$('ticks');let step=0,start=0,ac=null;
+const angAt=i=>start+i*step;
+function clk(){try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*.012|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=2200;g.gain.value=.22;
+  src.connect(f);f.connect(g);g.connect(ac.destination);src.start()}catch(e){}}
+function ticks(){const n=STATIONS.length;let h='';
+ for(let i=0;i<n;i++){const a=angAt(i),on=i===cur;h+='<line class="tk'+(on?' a':'')+'" x1="112" y1="'+(on?2:6)+'" x2="112" y2="'+(on?18:16)+'" transform="rotate('+a+' 112 112)"/>'}
+ ticksEl.innerHTML=h}
+function setRot(d,fast){rot.style.transition=fast?'transform .06s linear':'transform .22s cubic-bezier(.3,1.5,.5,1)';rot.style.transform='rotate('+d+'deg)'}
+function layoutDial(){const n=STATIONS.length;step=n>1?Math.min(30,270/(n-1)):0;start=-step*(n-1)/2;
+ dial.classList.toggle('off',!n);ticks();setRot(angAt(cur===null?0:cur))}
+function tune(i){if(i===cur)return;select(i);clk();clearTimeout(rt);rt=setTimeout(()=>{if(on)play()},350)}
+rot.addEventListener('pointerdown',e=>{if(!STATIONS.length)return;rot.setPointerCapture(e.pointerId);
+ const r=dial.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ drag={cx,cy,last:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,base:angAt(cur===null?0:cur),idx:cur,moved:0,x:e.clientX,y:e.clientY,inCap:Math.hypot(e.clientX-cx,e.clientY-cy)<r.width*0.18};
+ if(ac&&ac.state==='suspended')ac.resume()});
+rot.addEventListener('pointermove',e=>{if(!drag)return;
+ const a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);let d=(a-drag.last)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;
+ drag.last=a;drag.acc+=d;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));
+ if(drag.moved<6)return;
+ const lo=angAt(0),hi=angAt(STATIONS.length-1),raw=Math.min(hi,Math.max(lo,drag.base+drag.acc));drag.acc=raw-drag.base;
+ const idx=step?Math.round((raw-lo)/step):0,det=angAt(idx);
+ setRot(det+(raw-det)*.45,true);
+ if(idx!==drag.idx){drag.idx=idx;tune(idx)}});
+const endDrag=()=>{if(!drag)return;const d=drag;drag=null;
+ if(d.moved<6){if(d.inCap){clk();on?stop():play()}}else setRot(angAt(cur))};
+rot.addEventListener('pointerup',endDrag);rot.addEventListener('pointercancel',endDrag);
+rot.addEventListener('keydown',e=>{const n=STATIONS.length;if(!n)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();tune(Math.min(n-1,(cur===null?-1:cur)+1))}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();tune(Math.max(0,(cur===null?1:cur)-1))}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();on?stop():play()}});
+const root=document.documentElement;
+function applyTheme(t){root.dataset.theme=t;const l=t==='light';$('themeb').setAttribute('aria-checked',l);const tc=$('tc');if(tc)tc.content=l?'#e6e7e8':'#151617'}
+let th='dark';try{th=localStorage.getItem('radio-theme')==='light'?'light':'dark'}catch(e){}
+applyTheme(th);
+$('themeb').onclick=()=>{const t=root.dataset.theme==='light'?'dark':'light';applyTheme(t);try{localStorage.setItem('radio-theme',t)}catch(e){}};
+const sb=$('sbar'),sth=sb.firstElementChild;let sbt;
+function sbar(){const h=list.clientHeight,sh=list.scrollHeight,show=sh>h+1;sb.hidden=!show;if(!show)return;
+ const tr=sb.clientHeight,tl=Math.max(24,tr*h/sh);sth.style.height=tl+'px';sth.style.transform='translateY('+(tr-tl)*(list.scrollTop/(sh-h))+'px)'}
+list.addEventListener('scroll',()=>{sbar();sb.classList.add('act');clearTimeout(sbt);sbt=setTimeout(()=>sb.classList.remove('act'),700)});
+if(window.ResizeObserver)new ResizeObserver(sbar).observe(list);
+new MutationObserver(sbar).observe(list,{childList:true});addEventListener('resize',sbar);sbar();
+// Share & restore: the setup travels inside the link, so no login or server is needed.
+const enc=o=>{let t='';new TextEncoder().encode(JSON.stringify(o)).forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const pack=()=>enc({v:1,s:STATIONS.map(x=>D[x.id]&&D[x.id].url===x.url?x.id:[x.name,x.cc,x.genre,x.url,x.city||''])});
+function unpack(t){const d=dec(t);if(!d||d.v!==1||!Array.isArray(d.s))throw new Error('bad');
+ return d.s.slice(0,60).map((x,i)=>typeof x==='string'?(D[x]?{...D[x]}:null):(Array.isArray(x)&&/^https?:\/\//.test(x[3]||'')?{id:'c'+Date.now().toString(36)+i,name:x[0],cc:x[1],genre:x[2],url:x[3],city:x[4]}:null)).filter(Boolean).map(norm).filter(x=>x.name&&x.url)}
+$('shareb').onclick=async()=>{
+ if(location.protocol==='file:'){note('Host the page online to share');return}
+ const url=location.origin+location.pathname+'#setup='+pack();
+ try{if(navigator.share){await navigator.share({title:'My radio setup',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);note('Link copied')}catch(e){prompt('Copy this link',url)}};
+function checkShared(){if(!location.hash.startsWith('#setup='))return;
+ const t=location.hash.slice(7);history.replaceState(null,'',location.pathname+location.search);
+ let list;try{list=unpack(t)}catch(e){}
+ if(!list||!list.length){note('Couldn\u2019t read that link',4000);return}
+ clearTimeout(ut);$('lh').innerHTML='Shared \u00b7 '+list.length+'<button id="shr">Replace</button><button id="sha">Add</button><button id="shx" aria-label="Dismiss">\u00d7</button>';
+ $('shr').onclick=()=>{stop();cur=null;idle();STATIONS=list;save();render();lhReset()};
+ $('sha').onclick=()=>{const have=new Set(STATIONS.map(x=>x.url));list.filter(x=>!have.has(x.url)).forEach(x=>STATIONS.push(x));save();render();lhReset()};
+ $('shx').onclick=lhReset}
+checkShared();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+setOn(false);
+render();
+try{const i=STATIONS.findIndex(s=>s.id===localStorage.getItem('radio-last'));if(i>=0)select(i)}catch(e){}
+</script>
+</body>
+</html>
