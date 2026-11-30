@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#151617;--body:#353a40;--ink:#dfe0dc;--dim:#9a9d98;--dot:#00000080;--k1:#d4d5d1;--k2:#9b9d99;--win:#ece6d3;--win-ink:#26261f;--win-dim:#8b8672;--rule:#0000001a;--accent:#ff7f11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#e6e7e8;--body:#d4d6d8;--ink:#25272a;--dim:#6b6f74;--dot:#0000004d;--k1:#fafafa;--k2:#bfc2c6;--win:#f2f3f3;--win-ink:#1d1f21;--win-dim:#767a7e;--accent:#12d45a}
+:root{--keyoff:#8a8f95;--bg:#151617;--body:#353a40;--ink:#dfe0dc;--dim:#9a9d98;--dot:#00000080;--k1:#d4d5d1;--k2:#9b9d99;--win:#ece6d3;--win-ink:#26261f;--win-dim:#8b8672;--rule:#0000001a;--accent:#ff7f11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--keyoff:#b6babe;--bg:#e6e7e8;--body:#d4d6d8;--ink:#25272a;--dim:#6b6f74;--dot:#0000004d;--k1:#fafafa;--k2:#bfc2c6;--win:#f2f3f3;--win-ink:#1d1f21;--win-dim:#767a7e;--accent:#12d45a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -58,52 +58,59 @@ li.empty button{display:inline-block;margin:4px 10px;padding:6px 0;border-bottom
 li button:focus-visible,.lh button:focus-visible,.knob:focus-visible,.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .keys{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}
 .key{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--dim)}
-.knob{all:unset;display:grid;place-items:center;color:#3a3d40;width:44px;height:44px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,var(--k1),var(--k2));box-shadow:0 1px 0 #fff9 inset,0 0 0 4px #0000001a,0 3px 5px #0000004d;transition:transform .08s,box-shadow .08s}
-.knob:active,#plus.x{transform:translateY(1px);box-shadow:0 1px 0 #fff6 inset,0 0 0 4px #0000001a,0 1px 2px #0000004d}
 
-.dial{--d:clamp(200px,43dvh,min(348px,calc(100vw - 60px)));position:relative;width:var(--d);height:var(--d);margin:calc(clamp(10px,2.2dvh,22px) + var(--d)*.08) auto calc(6px - var(--d)*.08);user-select:none;-webkit-user-select:none}
+.dial{--d:clamp(190px,40dvh,min(348px,calc(100vw - 60px)));position:relative;width:var(--d);height:var(--d);margin:calc(clamp(10px,2.2dvh,22px) + var(--d)*.08) auto calc(6px - var(--d)*.08);user-select:none;-webkit-user-select:none}
 .dial.off{opacity:.4;pointer-events:none}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
 .tk{stroke:var(--dim);stroke-width:1.5;stroke-linecap:round}
 .tk.a{stroke:var(--accent);stroke-width:2.5}
-.rot{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none;
- background:radial-gradient(circle at 36% 30%,var(--k1),var(--k2));box-shadow:0 1px 0 #fff9 inset,0 0 0 6px #0000001a,0 10px 16px #00000050}
+.rot{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none}
 .rot:active{cursor:grabbing}
-.rot:focus-visible{box-shadow:0 1px 0 #fff9 inset,0 0 0 6px #0000001a,0 0 0 9px var(--accent)}
+.rot:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
 .rot::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#00000030 0 1.4deg,transparent 1.4deg 6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 79%);mask:radial-gradient(circle closest-side,transparent 78%,#000 79%)}
 .rot::after{content:"";position:absolute;top:6%;left:50%;width:4px;height:11%;margin-left:-2px;border-radius:2px;background:#26261f}
-.cap{position:absolute;inset:21.5%;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,#ffffffcc,var(--k1) 60%,var(--k2));box-shadow:0 0 0 1px #0000001f,0 3px 5px #0000004d,0 -1px 0 #fff8 inset;display:grid;place-items:center;transition:transform .08s}
-.cap::after{content:"";width:7px;height:7px;border-radius:50%;background:#00000026}
-.dial.on .cap::after{background:var(--accent);box-shadow:0 0 6px var(--accent)}
-.cap:active{transform:scale(.96)}
 
-.sw{display:flex;align-items:center;height:44px}
-.switch{all:unset;position:relative;box-sizing:border-box;width:104px;height:44px;padding:4px;border-radius:22px;cursor:pointer;background:linear-gradient(180deg,#00000066,#ffffff38);box-shadow:inset 0 2px 5px #00000066,0 1px 0 #ffffff59;-webkit-tap-highlight-color:transparent}
-.switch .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.switch>.ic{position:absolute;top:13px;color:var(--ink);opacity:.55}
-.switch>.moon{left:19px}
-.switch>.sun{right:19px}
-.thumb{position:relative;display:block;width:48px;height:36px;border-radius:18px;color:#3a3d40;background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:0 1px 0 #fff inset,0 0 0 1px #0000003d,0 4px 6px #0000005c;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
-.switch[aria-checked=true] .thumb{transform:translateX(48px)}
-.thumb .ic{position:absolute;left:15px;top:9px;transition:opacity .15s}
-.thumb .sun{opacity:0}
-.switch[aria-checked=true] .thumb .moon{opacity:0}
-.switch[aria-checked=true] .thumb .sun{opacity:1}
+
 
 .dev::-webkit-scrollbar,#list::-webkit-scrollbar{display:none}
 .dev>*{flex:none}
-.dev>.lw2{flex:1 1 auto;min-height:120px;display:flex;flex-direction:column;overflow:hidden}
+.dev>.lw2{flex:1 1 auto;min-height:170px;display:flex;flex-direction:column;overflow:hidden}
 .lw2 .lh,.lw2 .addp{flex:none}
-.lwrap{position:relative;flex:1 1 auto;min-height:0}
-#list{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.lwrap{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .sbar{position:absolute;top:8px;bottom:8px;right:5px;width:2px;border-radius:1px;background:var(--rule);pointer-events:none}
 .sbar i{position:absolute;left:-1px;top:0;width:4px;border-radius:2px;background:var(--win-dim);transition:background .2s}
 .sbar.act i{background:var(--accent)}
-#plus svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;transition:transform .15s}
-#plus.x svg{transform:rotate(45deg)}
-#shareb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.grp{display:flex;gap:14px}
+.grp{display:flex;gap:10px}
 #lh button{margin-left:12px}
+li.g button.main{padding-left:2px}
+li button.grip{flex:none;align-self:stretch;width:34px;padding:0 0 0 6px;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+li button.grip::before{content:"";width:12px;height:18px;background-image:radial-gradient(circle,var(--win-dim) 1.3px,transparent 1.8px);background-size:6px 6px;opacity:.85}
+li{transition:transform .15s ease}
+li.lift{transition:none;z-index:3;background:var(--win);box-shadow:0 8px 16px #0000004d,0 0 0 1px #0000001f}
+/* Lighting is fixed to the device: the shaded body and cap stay put, only the ridges and notch turn. */
+.knobS,.capS{position:absolute;border-radius:50%;pointer-events:none}
+.knobS{left:18.75%;top:18.75%;width:62.5%;height:62.5%;background:radial-gradient(circle at 36% 30%,var(--k1),var(--k2));box-shadow:0 1px 0 #fff9 inset,0 0 0 6px #0000001a,0 10px 16px #00000050}
+.capS{left:32.1875%;top:32.1875%;width:35.625%;height:35.625%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#ffffffcc,var(--k1) 60%,var(--k2));box-shadow:0 0 0 1px #0000001f,0 3px 5px #0000004d,0 -1px 0 #fff8 inset;transition:transform .08s}
+.capS::after{content:"";width:7px;height:7px;border-radius:50%;background:#00000026}
+.dial.on .capS::after{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.dial.press .capS{transform:scale(.96)}
+/* Theme keys: square keycaps with a dished top, like hardware push buttons. Pressed = lit. */
+.kc{display:flex;gap:10px}
+.cap2{all:unset;position:relative;box-sizing:border-box;width:44px;height:44px;padding:3px;border-radius:5px;cursor:pointer;background:#16171a;box-shadow:0 1px 0 #ffffff26,0 3px 5px #00000059;-webkit-tap-highlight-color:transparent;transition:box-shadow .12s}
+.cap2::before{content:"";display:block;width:100%;height:100%;border-radius:3px;background:var(--keyoff);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 3px #0000002e;transition:background .12s,transform .12s}
+.cap2::after{content:"";position:absolute;left:11px;top:11px;right:11px;bottom:11px;border-radius:8px;background:linear-gradient(135deg,#0000002e,transparent 55%,#ffffff33);box-shadow:inset 1.5px 1.5px 3px #00000047,inset -1px -1px 2px #ffffff52;transition:transform .12s}
+.cap2 .ic{position:absolute;z-index:1;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;fill:none;stroke:#26261f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .12s}
+.cap2[aria-checked=true]{box-shadow:0 1px 0 #ffffff26,0 1px 2px #0000004d}
+.cap2[aria-checked=true]::before{background:var(--accent);transform:translateY(1px)}
+.cap2[aria-checked=true]::after{transform:translateY(1px)}
+.cap2[aria-checked=true] .ic{transform:translateY(1px);opacity:.9}
+.cap2:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Momentary and toggle keys: pressed (and lit when open) */
+.cap2[aria-expanded=true]{box-shadow:0 1px 0 #ffffff26,0 1px 2px #0000004d}
+.cap2[aria-expanded=true]::before{background:var(--accent)}
+.cap2:active{box-shadow:0 1px 0 #ffffff26,0 1px 2px #0000004d}
+.cap2[aria-expanded=true]::before,.cap2:active::before,.cap2[aria-expanded=true]::after,.cap2:active::after,.cap2[aria-expanded=true] .ic,.cap2:active .ic{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -116,11 +123,12 @@ li button:focus-visible,.lh button:focus-visible,.knob:focus-visible,.switch:foc
   </div></div>
   <div class="dial" id="dial">
     <svg id="ticks" viewBox="0 0 224 224" aria-hidden="true"></svg>
-    <div class="rot" id="rot" tabindex="0" role="slider" aria-label="Station"><div class="cap"></div></div>
+    <div class="knobS"></div><div class="capS"></div>
+    <div class="rot" id="rot" tabindex="0" role="slider" aria-label="Station"></div>
   </div>
     <div class="keys">
-    <div class="grp"><div class="key"><button class="knob" id="plus" aria-label="Add station" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="key"><button class="knob" id="shareb" aria-label="Share setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></div></div>
-    <div class="key"><div class="sw"><button class="switch" id="themeb" role="switch" aria-checked="false" aria-label="Light theme"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="thumb"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span></button></div></div>
+    <div class="grp"><button class="cap2" id="plus" aria-label="Add station" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="cap2" id="shareb" aria-label="Share setup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></div>
+    <div class="kc" role="radiogroup" aria-label="Theme"><button class="cap2" id="themeDark" role="radio" aria-checked="true" aria-label="Dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button><button class="cap2" id="themeLight" role="radio" aria-checked="false" aria-label="Light theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div>
   </div>
   <div class="win lw2">
     <div class="lh"><span id="lh">Stations</span></div>
@@ -159,16 +167,46 @@ let cur=null,timer=null,ut=null,on=false,rt=null,drag=null;
 const list=$('list');
 const setState=t=>{$('state').textContent=t;$('led').classList.toggle('on',t==='Live')};
 function idle(){$('st').textContent='\u00a0';$('show').textContent='Pick a station';$('sub').textContent=''}
-function render(){list.innerHTML='';
+function render(){const sp=list.scrollTop;list.innerHTML='';
  if(!STATIONS.length){list.innerHTML='<li class="empty"><p>No stations yet</p><button id="e-add">Add a station</button><button id="e-reset">Restore defaults</button></li>';
   $('e-add').onclick=()=>panel(true);$('e-reset').onclick=()=>{STATIONS=DEFAULTS.map(norm);save();render()};layoutDial();return}
  STATIONS.forEach((s,i)=>{const li=document.createElement('li');
-  li.innerHTML='<button class="main"><span></span><small></small></button><button class="rm">\u00d7</button>';
+  li.innerHTML='<button class="grip"></button><button class="main"><span></span><small></small></button><button class="rm">\u00d7</button>';
   li.querySelector('span').textContent=s.name;li.querySelector('small').textContent=where(s);
   li.querySelector('.rm').setAttribute('aria-label','Remove '+s.name);
   li.querySelector('.main').onclick=()=>{select(i);play()};
   li.querySelector('.rm').onclick=()=>remove(i);
-  if(i===cur)li.classList.add('on');list.appendChild(li)});layoutDial()}
+  li.className='g';const gp=li.querySelector('.grip');gp.setAttribute('aria-label','Reorder '+s.name);
+  gp.addEventListener('pointerdown',e=>gripDown(e,i,li));
+  gp.addEventListener('pointermove',e=>{if(rd&&e.pointerId===rd.id)rd.y=e.clientY});
+  gp.addEventListener('pointerup',gripEnd);gp.addEventListener('pointercancel',gripEnd);
+  gp.addEventListener('keydown',e=>{const n=STATIONS.length;
+   if(e.key==='ArrowUp'&&i>0){e.preventDefault();reorder(i,i-1);focusGrip(i-1)}
+   else if(e.key==='ArrowDown'&&i<n-1){e.preventDefault();reorder(i,i+1);focusGrip(i+1)}});
+  if(i===cur)li.classList.add('on');list.appendChild(li)});list.scrollTop=sp;layoutDial()}
+// Reorder: drag the grip on a row (touch or mouse), or focus it and use the arrow keys.
+let rd=null,raf=0;
+const focusGrip=i=>{const g=list.children[i]&&list.children[i].querySelector('.grip');if(g)g.focus()};
+function reorder(from,to){if(from===to)return;const cs=cur!==null?STATIONS[cur]:null;
+ const x=STATIONS.splice(from,1)[0];STATIONS.splice(to,0,x);cur=cs?STATIONS.indexOf(cs):null;save();render()}
+function gripDown(e,i,li){e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);
+ rd={i,t:i,row:li,h:li.offsetHeight,y:e.clientY,y0:e.clientY,s0:list.scrollTop,id:e.pointerId};
+ li.classList.add('lift');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+ raf=requestAnimationFrame(rdFrame)}
+function rdFrame(){if(!rd)return;
+ const l=list.getBoundingClientRect(),n=STATIONS.length,h=rd.h;
+ if(rd.y<l.top+40)list.scrollTop-=Math.min(14,Math.ceil((l.top+40-rd.y)/5));
+ else if(rd.y>l.bottom-40)list.scrollTop+=Math.min(14,Math.ceil((rd.y-(l.bottom-40))/5));
+ const dy=Math.max(-rd.i*h,Math.min((n-1-rd.i)*h,rd.y-rd.y0+list.scrollTop-rd.s0));
+ const t=Math.max(0,Math.min(n-1,Math.round(rd.i+dy/h)));
+ if(t!==rd.t){rd.t=t;try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}
+ rd.row.style.transform='translateY('+dy+'px)';
+ [...list.children].forEach((li,k)=>{if(k===rd.i)return;
+  const m=t>rd.i&&k>rd.i&&k<=t?-h:t<rd.i&&k>=t&&k<rd.i?h:0;li.style.transform=m?'translateY('+m+'px)':''});
+ raf=requestAnimationFrame(rdFrame)}
+function gripEnd(e){if(!rd)return;cancelAnimationFrame(raf);const d=rd;rd=null;d.row.classList.remove('lift');
+ if(e.type==='pointercancel'||d.t===d.i){[...list.children].forEach(li=>li.style.transform='');return}
+ d.row.style.transform='translateY('+(d.t-d.i)*d.h+'px)';setTimeout(()=>reorder(d.i,d.t),140)}
 function select(i){cur=i;[...list.children].forEach((l,j)=>l.classList.toggle('on',j===i));
  const s=STATIONS[i];$('st').textContent=where(s)||'\u00a0';$('show').textContent=s.name;$('sub').textContent=s.genre;
  const row=list.children[i];if(row){const t=row.offsetTop,b=t+row.offsetHeight;if(t<list.scrollTop)list.scrollTop=t;else if(b>list.scrollTop+list.clientHeight)list.scrollTop=b-list.clientHeight}
@@ -246,7 +284,7 @@ function tune(i){if(i===cur)return;select(i);clk();clearTimeout(rt);rt=setTimeou
 rot.addEventListener('pointerdown',e=>{if(!STATIONS.length)return;rot.setPointerCapture(e.pointerId);
  const r=dial.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  drag={cx,cy,last:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,base:angAt(cur===null?0:cur),idx:cur,moved:0,x:e.clientX,y:e.clientY,inCap:Math.hypot(e.clientX-cx,e.clientY-cy)<r.width*0.18};
- if(ac&&ac.state==='suspended')ac.resume()});
+ if(drag.inCap)dial.classList.add('press');if(ac&&ac.state==='suspended')ac.resume()});
 rot.addEventListener('pointermove',e=>{if(!drag)return;
  const a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);let d=(a-drag.last)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;
  drag.last=a;drag.acc+=d;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));
@@ -255,7 +293,7 @@ rot.addEventListener('pointermove',e=>{if(!drag)return;
  const idx=step?Math.round((raw-lo)/step):0,det=angAt(idx);
  setRot(det+(raw-det)*.45,true);
  if(idx!==drag.idx){drag.idx=idx;tune(idx)}});
-const endDrag=()=>{if(!drag)return;const d=drag;drag=null;
+const endDrag=()=>{if(!drag)return;const d=drag;drag=null;dial.classList.remove('press');
  if(d.moved<6){if(d.inCap){clk();on?stop():play()}}else setRot(angAt(cur))};
 rot.addEventListener('pointerup',endDrag);rot.addEventListener('pointercancel',endDrag);
 rot.addEventListener('keydown',e=>{const n=STATIONS.length;if(!n)return;
@@ -263,10 +301,11 @@ rot.addEventListener('keydown',e=>{const n=STATIONS.length;if(!n)return;
  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();tune(Math.max(0,(cur===null?1:cur)-1))}
  else if(e.key==='Enter'||e.key===' '){e.preventDefault();on?stop():play()}});
 const root=document.documentElement;
-function applyTheme(t){root.dataset.theme=t;const l=t==='light';$('themeb').setAttribute('aria-checked',l);const tc=$('tc');if(tc)tc.content=l?'#e6e7e8':'#151617'}
+function applyTheme(t){root.dataset.theme=t;const l=t==='light';$('themeDark').setAttribute('aria-checked',!l);$('themeLight').setAttribute('aria-checked',l);const tc=$('tc');if(tc)tc.content=l?'#e6e7e8':'#151617'}
 let th='dark';try{th=localStorage.getItem('radio-theme')==='light'?'light':'dark'}catch(e){}
 applyTheme(th);
-$('themeb').onclick=()=>{const t=root.dataset.theme==='light'?'dark':'light';applyTheme(t);try{localStorage.setItem('radio-theme',t)}catch(e){}};
+const setTheme=t=>{applyTheme(t);try{localStorage.setItem('radio-theme',t)}catch(e){}};
+$('themeDark').onclick=()=>setTheme('dark');$('themeLight').onclick=()=>setTheme('light');
 const sb=$('sbar'),sth=sb.firstElementChild;let sbt;
 function sbar(){const h=list.clientHeight,sh=list.scrollHeight,show=sh>h+1;sb.hidden=!show;if(!show)return;
  const tr=sb.clientHeight,tl=Math.max(24,tr*h/sh);sth.style.height=tl+'px';sth.style.transform='translateY('+(tr-tl)*(list.scrollTop/(sh-h))+'px)'}
