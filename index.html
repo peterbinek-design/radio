@@ -16,19 +16,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--keyoff:#8a8f95;--bg:#151617;--body:#353a40;--ink:#dfe0dc;--dim:#9a9d98;--dot:#00000080;--k1:#d4d5d1;--k2:#9b9d99;--win:#ece6d3;--win-ink:#26261f;--win-dim:#8b8672;--rule:#0000001a;--accent:#ff7f11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--keyoff:#b6babe;--bg:#e6e7e8;--body:#d4d6d8;--ink:#25272a;--dim:#6b6f74;--dot:#0000004d;--k1:#fafafa;--k2:#bfc2c6;--win:#f2f3f3;--win-ink:#1d1f21;--win-dim:#767a7e;--accent:#12d45a}
+:root{--frame:#16171a;--keyoff:#8a8f95;--bg:#151617;--body:#353a40;--ink:#dfe0dc;--dim:#9a9d98;--dot:#00000080;--k1:#d4d5d1;--k2:#9b9d99;--win:#ece6d3;--win-ink:#26261f;--win-dim:#8b8672;--rule:#0000001a;--accent:#ff7f11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--frame:#4b4f55;--keyoff:#b6babe;--bg:#e6e7e8;--body:#d4d6d8;--ink:#25272a;--dim:#6b6f74;--dot:#0000004d;--k1:#fafafa;--k2:#bfc2c6;--win:#f2f3f3;--win-ink:#1d1f21;--win-dim:#767a7e;--accent:#12d45a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:14px;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .dev{display:flex;flex-direction:column;max-height:100%;overflow-y:auto;scrollbar-width:none;width:100%;max-width:380px;background:var(--body);border-radius:12px;padding:16px;box-shadow:0 1px 0 #ffffff80 inset,0 18px 40px #0002,0 1px 3px #0003}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.grille{flex:none;width:140px;height:30px;background-image:radial-gradient(circle,var(--dot) 1.7px,transparent 2.1px);background-size:10px 10px}
-.status{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:lowercase}
+.grille{flex:none;box-sizing:content-box;width:140px;height:30px;padding:8px;margin:-8px;border-radius:6px;cursor:default;-webkit-tap-highlight-color:transparent}
+.grille canvas{display:block;width:140px;height:30px}
+.grille:focus-visible{outline:2px solid var(--accent)}
+.status{display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:lowercase}
 #led{width:8px;height:8px;border-radius:50%;background:#00000030}
 #led.on{background:var(--accent);box-shadow:0 0 6px var(--accent)}
-.win{background:var(--win);color:var(--win-ink);border-radius:4px;box-shadow:inset 0 1px 3px #0004,0 1px 0 #ffffff60;overflow:hidden}
+.win{position:relative;background:var(--win);color:var(--win-ink);border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #0000005c,0 2px 0 1px #ffffff21}
 .now{padding:12px 16px 10px;height:88px;overflow:hidden}
 .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--win-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show{font-size:22px;line-height:1.2;font-weight:600;margin:4px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -63,12 +65,14 @@ li button:focus-visible,.lh button:focus-visible,.knob:focus-visible,.switch:foc
 .dial.off{opacity:.4;pointer-events:none}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
 .tk{stroke:var(--dim);stroke-width:1.5;stroke-linecap:round}
-.tk.a{stroke:var(--accent);stroke-width:2.5}
+.tk.a{stroke:var(--accent)}
+.tk.g{stroke:var(--accent);stroke-width:3.5;opacity:.5}
+.dial svg{overflow:visible}
 .rot{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none}
 .rot:active{cursor:grabbing}
 .rot:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
-.rot::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#00000030 0 1.4deg,transparent 1.4deg 6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 79%);mask:radial-gradient(circle closest-side,transparent 78%,#000 79%)}
-.rot::after{content:"";position:absolute;top:6%;left:50%;width:4px;height:11%;margin-left:-2px;border-radius:2px;background:#26261f}
+.rot::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -.7deg,#00000030 0 1.4deg,transparent 1.4deg 6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 79%);mask:radial-gradient(circle closest-side,transparent 78%,#000 79%)}
+.rot::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -1.1deg,#26261f 0 2.2deg,transparent 2.2deg);-webkit-mask:radial-gradient(circle closest-side,transparent 72%,#000 73%);mask:radial-gradient(circle closest-side,transparent 72%,#000 73%)}
 
 
 
@@ -97,7 +101,7 @@ li.lift{transition:none;z-index:3;background:var(--win);box-shadow:0 8px 16px #0
 .dial.press .capS{transform:scale(.96)}
 /* Theme keys: square keycaps with a dished top, like hardware push buttons. Pressed = lit. */
 .kc{display:flex;gap:10px}
-.cap2{all:unset;position:relative;box-sizing:border-box;width:44px;height:44px;padding:3px;border-radius:5px;cursor:pointer;background:#16171a;box-shadow:0 1px 0 #ffffff26,0 3px 5px #00000059;-webkit-tap-highlight-color:transparent;transition:box-shadow .12s}
+.cap2{all:unset;position:relative;box-sizing:border-box;width:44px;height:44px;padding:3px;border-radius:5px;cursor:pointer;background:var(--frame);box-shadow:0 1px 0 #ffffff26,0 3px 5px #00000059;-webkit-tap-highlight-color:transparent;transition:box-shadow .12s}
 .cap2::before{content:"";display:block;width:100%;height:100%;border-radius:3px;background:var(--keyoff);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 3px #0000002e;transition:background .12s,transform .12s}
 .cap2::after{content:"";position:absolute;left:11px;top:11px;right:11px;bottom:11px;border-radius:8px;background:linear-gradient(135deg,#0000002e,transparent 55%,#ffffff33);box-shadow:inset 1.5px 1.5px 3px #00000047,inset -1px -1px 2px #ffffff52;transition:transform .12s}
 .cap2 .ic{position:absolute;z-index:1;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;fill:none;stroke:#26261f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .12s}
@@ -111,11 +115,15 @@ li.lift{transition:none;z-index:3;background:var(--win);box-shadow:0 8px 16px #0
 .cap2[aria-expanded=true]::before{background:var(--accent)}
 .cap2:active{box-shadow:0 1px 0 #ffffff26,0 1px 2px #0000004d}
 .cap2[aria-expanded=true]::before,.cap2:active::before,.cap2[aria-expanded=true]::after,.cap2:active::after,.cap2[aria-expanded=true] .ic,.cap2:active .ic{transform:translateY(1px)}
+/* Recess: the scale sits behind a cut-out in the housing. The lip casts shadow from the top-left, the lower edge catches light. */
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+ background:linear-gradient(180deg,#00000038 0,#0000000f 16px,#00000000 44px),linear-gradient(90deg,#0000002b 0,#00000000 18px);
+ box-shadow:inset 3px 4px 7px -2px #00000073,inset 0 0 0 1px #00000026,inset 0 0 18px #0000001a}
 </style>
 </head>
 <body>
 <main class="dev">
-  <div class="top"><div class="grille" aria-hidden="true"></div><div class="status"><i id="led"></i><span id="state">Stopped</span></div></div>
+  <div class="top"><div class="grille" id="grille" role="button" tabindex="0" aria-label="Speaker grille visualiser" aria-pressed="false"><canvas id="gc"></canvas></div><div class="status"><span id="state">Stopped</span><i id="led"></i></div></div>
   <div class="win"><div class="now">
     <div class="st" id="st">&nbsp;</div>
     <div class="show" id="show">Pick a station</div>
@@ -162,7 +170,33 @@ function load(){try{const v=JSON.parse(localStorage.getItem('radio-v2'));if(Arra
 let STATIONS=load().map(norm).filter(s=>s.name&&s.url);
 let asked=false;const persist=()=>{if(asked)return;asked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
 const save=()=>{persist();try{localStorage.setItem('radio-v2',JSON.stringify(STATIONS))}catch(e){}};
-const audio=new Audio();audio.preload='none';audio.volume=1;
+// Audio: a plain element by default. With the visualiser on we use a CORS element routed through an analyser,
+// and quietly fall back to the plain element for streams that do not allow analysis.
+let pl=null,corsEl=null,activeEl=null,tok=0,live=false,actx=null,an=null,fq=null,okCors=false;
+const NC=new Set((()=>{try{return JSON.parse(localStorage.getItem('radio-nocors'))||[]}catch(e){return[]}})());
+const saveNC=()=>{try{localStorage.setItem('radio-nocors',JSON.stringify([...NC].slice(-80)))}catch(e){}};
+function mkEl(cors){const a=new Audio();a.preload='none';a.volume=1;if(cors)a.crossOrigin='anonymous';
+ a.addEventListener('playing',()=>{if(a!==activeEl)return;a._ok=true;live=true;setState('Live')});
+ a.addEventListener('waiting',()=>{if(a!==activeEl)return;live=false;setState('Buffering\u2026')});
+ a.addEventListener('pause',()=>{if(a===activeEl)live=false});
+ a.addEventListener('error',()=>{if(a!==activeEl||!a.getAttribute('src'))return;
+  if(cors&&!a._ok&&a._cb){a._cb();return}
+  setState('Unavailable');$('sub').textContent='Stream didn\u2019t respond.'});
+ return a}
+function graph(){if(an)return true;
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();corsEl=corsEl||mkEl(true);
+  const src=actx.createMediaElementSource(corsEl);an=actx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.6;
+  src.connect(an);an.connect(actx.destination);fq=new Uint8Array(an.frequencyBinCount);return true}catch(e){return false}}
+function halt(){[pl,corsEl].forEach(a=>{if(a){a._cb=null;a._ok=false;a.pause();a.removeAttribute('src');a.load()}});live=false;activeEl=null}
+async function begin(u,cors,my){halt();let a;
+ if(cors&&graph()){a=corsEl;if(actx.state==='suspended')try{await actx.resume()}catch(e){}}else{cors=false;pl=pl||mkEl(false);a=pl}
+ if(my!==tok)return;
+ activeEl=a;okCors=cors;
+ if(cors)a._cb=()=>{a._cb=null;NC.add(u);saveNC();if(my===tok)begin(u,false,my)};
+ a.src=u;
+ try{await a.play()}catch(e){if(a!==activeEl||my!==tok||(e&&e.name==='AbortError'))return;
+  if(cors&&!a._ok&&a._cb&&e&&e.name==='NotSupportedError'){a._cb();return}
+  setState('Unavailable');$('sub').textContent='Couldn\u2019t load this stream.'}}
 let cur=null,timer=null,ut=null,on=false,rt=null,drag=null;
 const list=$('list');
 const setState=t=>{$('state').textContent=t;$('led').classList.toggle('on',t==='Live')};
@@ -224,9 +258,10 @@ async function resolve(u){if(!/\.(m3u|pls)$/.test(u))return u;try{const t=await(
 function setOn(v){on=v;$('dial').classList.toggle('on',v);}
 function play(){if(!STATIONS.length)return;if(cur===null)select(0);const s=STATIONS[cur];setOn(true);
  setState('Tuning\u2026');
- resolve(s.url).then(u=>{if(audio.src!==u)audio.src=u;return audio.play()}).catch(()=>{setState('Unavailable');$('sub').textContent='Couldn\u2019t load this stream.'});
+ const my=++tok;
+ resolve(s.url).then(u=>{if(my!==tok)return;return begin(u,vz&&!NC.has(u),my)}).catch(()=>{if(my===tok){setState('Unavailable');$('sub').textContent='Couldn\u2019t load this stream.'}});
  poll();clearInterval(timer);timer=setInterval(poll,60000)}
-function stop(){setOn(false);audio.pause();audio.removeAttribute('src');audio.load();setState('Stopped');clearInterval(timer)}
+function stop(){setOn(false);tok++;halt();setState('Stopped');clearInterval(timer)}
 async function poll(){if(cur===null)return;const s=STATIONS[cur];
  try{
   if(s.nts!==undefined){const d=await(await fetch('https://www.nts.live/api/v2/live')).json();
@@ -234,9 +269,6 @@ async function poll(){if(cur===null)return;const s=STATIONS[cur];
   else if(s.now){const d=await(await fetch(s.now)).json();const it=(d.items||[])[0];
    if(it&&STATIONS[cur]===s){$('sub').textContent=clean(it.title,60)||s.genre}}
  }catch(e){/* show data unavailable; genre stays */}}
-audio.addEventListener('playing',()=>setState('Live'));
-audio.addEventListener('waiting',()=>setState('Buffering\u2026'));
-audio.addEventListener('error',()=>{if(audio.src){setState('Unavailable');$('sub').textContent='Stream didn\u2019t respond.'}});
 
 // Add panel: opened by the add knob, searches the open Radio Browser directory.
 function panel(open){$('addp').hidden=!open;$('plus').classList.toggle('x',open);$('plus').setAttribute('aria-expanded',open);
@@ -274,9 +306,10 @@ function clk(){try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
   const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=2200;g.gain.value=.22;
   src.connect(f);f.connect(g);g.connect(ac.destination);src.start()}catch(e){}}
-function ticks(){const n=STATIONS.length;let h='';
- for(let i=0;i<n;i++){const a=angAt(i),on=i===cur;h+='<line class="tk'+(on?' a':'')+'" x1="112" y1="'+(on?2:6)+'" x2="112" y2="'+(on?18:16)+'" transform="rotate('+a+' 112 112)"/>'}
- ticksEl.innerHTML=h}
+function ticks(){const n=STATIONS.length;let h='',g='';
+ for(let i=0;i<n;i++){const on=i===cur,ln='x1="112" y1="6" x2="112" y2="16" transform="rotate('+angAt(i)+' 112 112)"';
+  h+='<line class="tk'+(on?' a':'')+'" '+ln+'/>';if(on)g='<line class="tk g" filter="url(#tg)" '+ln+'/>'}
+ ticksEl.innerHTML='<defs><filter id="tg" filterUnits="userSpaceOnUse" x="80" y="-14" width="64" height="52"><feGaussianBlur stdDeviation="2"/></filter></defs>'+g+h}
 function setRot(d,fast){rot.style.transition=fast?'transform .06s linear':'transform .22s cubic-bezier(.3,1.5,.5,1)';rot.style.transform='rotate('+d+'deg)'}
 function layoutDial(){const n=STATIONS.length;step=n>1?Math.min(30,270/(n-1)):0;start=-step*(n-1)/2;
  dial.classList.toggle('off',!n);ticks();setRot(angAt(cur===null?0:cur))}
@@ -300,10 +333,44 @@ rot.addEventListener('keydown',e=>{const n=STATIONS.length;if(!n)return;
  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();tune(Math.min(n-1,(cur===null?-1:cur)+1))}
  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();tune(Math.max(0,(cur===null?1:cur)-1))}
  else if(e.key==='Enter'||e.key===' '){e.preventDefault();on?stop():play()}});
+// Speaker grille visualiser: tap the dots (no visible hint) to make them breathe with the sound. Off by default.
+const gr=$('grille'),gc=$('gc'),gx=gc.getContext('2d'),GW=140,GH=30,VB=new Float32Array(14),VE=[];
+for(let i=0;i<=14;i++)VE.push(Math.max((VE[i-1]||0)+1,Math.round(Math.pow(280,i/14))));
+let vz=false,amt=0,VL=0,VPK=.12,vcol='#00000080',vraf=0,vlast=0;
+try{vz=localStorage.getItem('radio-viz')==='1'}catch(e){}
+const ez=(c,v,k)=>c+(v-c)*k;
+function vizDraw(t){gx.clearRect(0,0,GW,GH);gx.fillStyle=vcol;
+ for(let c=0;c<14;c++)for(let r=0;r<3;r++){const d=Math.hypot(c-6.5,(r-1)*1.4),wv=.5+.5*Math.sin(t*2.2-d*.7),s=VL*(.35+.65*wv)*.85+VB[c]*.3,
+  rad=1.9+(1.7+1.6*Math.min(1,s)-1.9)*amt,x=5+c*10+Math.sin(t*1.1+c*.9+r)*.3*VL*amt,y=5+r*10+Math.cos(t*.9+c*.7)*.3*VL*amt;
+  gx.beginPath();gx.arc(x,y,rad,0,6.2832);gx.fill()}}
+function vizSignal(t){let lv=0;
+ if(live&&okCors&&an){an.getByteFrequencyData(fq);
+  const raw=[];let mx=0;
+  for(let c=0;c<14;c++){let s=0,n=0;for(let b=VE[c];b<VE[c+1];b++){s+=fq[b];n++}raw[c]=Math.pow(s/Math.max(1,n)/255,1.6);if(raw[c]>mx)mx=raw[c]}
+  VPK=Math.max(VPK*.9985,mx,.12);const g=.95/VPK;   // level matching: loud and quiet streams move by a similar, modest amount
+  for(let c=0;c<14;c++){const v=Math.min(1,raw[c]*g);VB[c]=ez(VB[c],v,v>VB[c]?.3:.08);lv+=VB[c]}
+  VL=ez(VL,Math.min(1,lv/14*1.8),.2)}
+ else{for(let c=0;c<14;c++){const v=live?.22+.12*Math.sin(t*1.1+c*.6):.06+.05*Math.sin(t*.8+c*.5);VB[c]=ez(VB[c],v,.05);lv+=VB[c]}
+  VL=ez(VL,lv/14*2,.05)}}
+function vizLoop(ms){vraf=0;const t=ms/1000;amt=ez(amt,vz?1:0,.12);
+ if(vz)vizSignal(t);else{for(let c=0;c<14;c++)VB[c]=ez(VB[c],0,.2);VL=ez(VL,0,.2)}
+ if(ms-vlast>30){vlast=ms;vizDraw(t)}
+ if(vz||amt>.01||VL>.01)vraf=requestAnimationFrame(vizLoop);else{amt=0;vizDraw(t)}}
+const vizGo=()=>{if(!vraf)vraf=requestAnimationFrame(vizLoop)};
+function vizTheme(){vcol=getComputedStyle(document.documentElement).getPropertyValue('--dot').trim()||vcol;vizDraw(performance.now()/1000)}
+function setViz(v){vz=v;gr.setAttribute('aria-pressed',v);try{localStorage.setItem('radio-viz',v?'1':'0')}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+ if(v&&on&&!okCors&&cur!==null&&!NC.has(STATIONS[cur].url))play();
+ vizGo()}
+gr.addEventListener('click',()=>setViz(!vz));
+gr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setViz(!vz)}});
+(()=>{const r=Math.min(3,devicePixelRatio||1);gc.width=GW*r;gc.height=GH*r;gx.setTransform(r,0,0,r,0,0)})();
+gr.setAttribute('aria-pressed',vz);if(vz)amt=1;
 const root=document.documentElement;
-function applyTheme(t){root.dataset.theme=t;const l=t==='light';$('themeDark').setAttribute('aria-checked',!l);$('themeLight').setAttribute('aria-checked',l);const tc=$('tc');if(tc)tc.content=l?'#e6e7e8':'#151617'}
+function applyTheme(t){root.dataset.theme=t;const l=t==='light';$('themeDark').setAttribute('aria-checked',!l);$('themeLight').setAttribute('aria-checked',l);const tc=$('tc');if(tc)tc.content=l?'#e6e7e8':'#151617';vizTheme()}
 let th='dark';try{th=localStorage.getItem('radio-theme')==='light'?'light':'dark'}catch(e){}
 applyTheme(th);
+if(vz)vizGo();
 const setTheme=t=>{applyTheme(t);try{localStorage.setItem('radio-theme',t)}catch(e){}};
 $('themeDark').onclick=()=>setTheme('dark');$('themeLight').onclick=()=>setTheme('light');
 const sb=$('sbar'),sth=sb.firstElementChild;let sbt;
